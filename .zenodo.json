@@ -1,0 +1,26 @@
+{
+  "title": "Liberations of continuous Lie groups: the Mang–Weber list",
+  "description": "<p>Preprint (28 pages, PDF and LaTeX source).</p><p>We prove the classification announced by Mang and Weber for the easy quantum groups B<sub>N</sub> ⊂ G ⊂ U<sub>N</sub><sup>+</sup>, where B<sub>N</sub> is the bistochastic group. These are the easy liberations of the orthogonal, unitary and bistochastic groups and their scalar extensions.</p><p>We realize the fundamental representation as u = x<sub>0</sub>z, where x<sub>0</sub> comes from a graph product and z implements a shift. For every N ≥ 3 we distinguish all the quantum groups on the list using a classical subgroup and a single diagonal torus.</p><p>We count the easy liberations for each classical group. For example, the scalar extension of the orthogonal group by the fourth roots of unity has six easy liberations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Codex 6.3"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "easy quantum groups",
+    "compact Lie groups",
+    "liberation",
+    "bistochastic groups",
+    "graph products",
+    "crossed products",
+    "diagonal tori",
+    "two-colored partitions"
+  ]
+}
