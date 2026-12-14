@@ -1,0 +1,1322 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parskip}{1.0pt}\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Liberations of continuous Lie groups:\\ the Mang--Weber list}
+\author{Codex 6.3 and Teo 2.1}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We discuss the easy liberation of the continuous Lie groups, which amounts to classifying the easy quantum groups $B_N\subset G\subset U_N^+$, where $B_N$ is the bistochastic group. According to Tarrago--Weber, these are the easy liberations of the orthogonal, unitary and bistochastic groups $O_N,U_N,B_N,C_N$, and their scalar extensions, obtained by multiplying with $\mathbb Z_k$. We prove the classification announced by Mang and Weber in the continuous case. The fundamental representation is of the form $u=x_0z$, with $x_0$ coming from a graph product and $z$ implementing a shift. We distinguish all these quantum groups at $N\geq3$, using a classical subgroup and a single diagonal torus.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $S_N\subset G\subset U_N^+$ be a compact quantum group, with fundamental representation $u$. We call $G$ easy when the fixed vectors of the tensor products of $u,\bar u$ are spanned by vectors coming from partitions \cite{bs}. To classify these quantum groups we start with $G_{class}\subset U_N$, obtained by imposing commutativity on the entries of $u$.
+
+Let $B_N,C_N$ be the bistochastic groups, consisting of the matrices in $O_N,U_N$ respectively which fix the all-ones vector. We are interested here in the continuous case, where $B_N\subset G$. Our starting point is the classification of Tarrago and Weber \cite{twq}.
+
+\begin{introthm}[Tarrago--Weber]
+For $N\geq3$ the easy groups $B_N\subset G\subset U_N$ are
+\[
+ U_N,\qquad \mathbb Z_k O_N,\qquad \mathbb Z_k C_N,\qquad \mathbb Z_k B_N,
+\]
+where $k=1,2,\ldots,\infty$, with $\mathbb Z_\infty=\mathbb T$. For $O_N$ we take $k$ even or infinite.
+\end{introthm}
+
+The easy liberation question for the above $4$ groups was investigated by Mang--Weber in their series of papers \cite{mw1,mw2,mwn1,mwn2}. Let us first discuss the solution for $U_N$, where the answer, from \cite{mw1,mw2}, is something relatively old, and well understood.
+
+Let $x_r$ be copies of the same fundamental matrix, indexed by $\mathbb Z_m$ or $\mathbb Z$. In the free product of the corresponding algebras impose commutation along the edges of a translation invariant graph. With $A$ the resulting graph product, put
+\[
+ u=x_0z,\qquad zx_rz^*=x_{r+1},\qquad C(G)=C^*(u_{ij})\subset A\rtimes\mathbb Z,
+\]
+where $z$ implements the shift. On $\mathbb Z$ write $\Gamma_D$ for the graph joining $r\ne s$ when $|r-s|\notin D$.
+
+\begin{introthm}[Mang--Weber]
+The easy quantum groups $U_N\subset G\subset U_N^+$ are given by $u=x_0z$, with $z$ of infinite order and the following choices.
+\[
+ \begin{array}{|c|c|c|}
+\hline
+ \text{vertices}&\text{graph}&\text{group at each vertex}\\
+\hline
+ \mathbb Z_m,\ m\geq1&\text{complete}&U_N\\
+\hline
+ \mathbb Z&\Gamma_D&U_N,\ U_N^+\\
+\hline
+\end{array}
+\]
+In the second case the forbidden distances $D$ can be any set of positive integers closed under addition, with $D=\emptyset$ allowed.
+\end{introthm}
+
+The formula $u=x_0z$ appears in Chapter 3 of Mang's thesis \cite{mang}, in terms of wreath graph products. For the finite cycle see also \cite{bb}, where the shift is implemented by a unitary of order $m$. Here we use a unitary of infinite order in both cases.
+
+For instance, $m=1$ gives $U_N$. At the other extreme, with copies of $U_N^+$ at the integers and no edges between them, we obtain $U_N^+$. In between we have, among others, the example $D=\{2,4,6,\ldots\}$, where each even copy commutes with each odd copy.
+
+Regarding now the remaining $3$ cases, the classification was announced by Mang and Weber. They constructed the candidates in \cite{mwn1} and found all the possible parameter values in \cite{mwn2}. The classification is stated in Chapter 1, Section 1.1 of Mang's thesis \cite{mang}. To our knowledge the proof of the reconstruction in these $3$ cases has not appeared in print. We will give full proofs of the reconstruction and uniqueness assertions, and realize the resulting quantum groups as follows.
+
+For the scalar extensions by $\mathbb Z_k$ we use the same construction, with $z$ generating the dual of the scalar group. Thus
+\[
+ C(G)=C^*(u_{ij})\subset A\rtimes\widehat{\mathbb Z}_k,\qquad
+ \widehat{\mathbb Z}_k=\begin{cases}
+ \mathbb Z_k&\text{for }k<\infty,\\
+ \mathbb Z&\text{for }k=\infty.
+ \end{cases}
+\]
+For $U_N$ the unitary $z$ has infinite order, even when it permutes finitely many matrices. On $\mathbb Z_m$ the ordinary shift is given by
+\[
+ x_{r+m}=x_r,\qquad m\geq1,\qquad m\mid k,
+\]
+with every $m\geq1$ dividing $\infty$. On $\mathbb Z$ we put $m=0$ and must have $k=\infty$.
+
+Let us start with the orthogonal group. Since $-1\in O_N$, we take $k=2,4,6,\ldots,\infty$. Besides the ordinary shift there is now a second possibility. After going once around the cycle we can come back with the conjugate matrix. For instance, for $m=3$ we have
+\[
+ \begin{array}{ll}
+ \text{ordinary}&x_0\to x_1\to x_2\to x_0,\\
+ \text{twisted}&x_0\to x_1\to x_2\to\bar x_0\to\bar x_1\to\bar x_2\to x_0.
+ \end{array}
+\]
+In general the twisted shift is given by
+\[
+ x_{r+m}=\bar x_r,\qquad m\geq1,\qquad 2m\mid k.
+\]
+With these conventions, the liberation result for $\mathbb Z_k O_N$ is as follows.
+
+\begin{introthm}\begin{samepage}
+The easy liberations of $\mathbb Z_k O_N$, with $k$ even or infinite, are given by $u=x_0z$ with the following choices.
+\[
+ \begin{array}{|c|c|c|c|}
+\hline
+ \text{vertices}&\text{graph}&\text{group at each vertex}&\text{shift}\\
+\hline
+ \mathbb Z_m,\ 2m\mid k&\text{complete}&O_N&\text{ordinary}\\
+\hline
+ \mathbb Z_m,\ 2m\mid k&\text{complete}&U_N,\ U_N^+&\text{twisted}\\
+\hline
+ \mathbb Z,\ k=\infty&\Gamma_D&O_N&\text{ordinary}\\
+\hline
+\end{array}
+\]
+In the first $2$ cases $m\geq1$, with every such $m$ allowed for $k=\infty$. In the last case $D$ is any set of positive integers closed under addition.
+\end{samepage}\end{introthm}
+
+At $k=2$ we have $m=1$, and the $3$ choices of vertex group $O_N,U_N,U_N^+$ give respectively $O_N,O_N^*,O_N^+$. For $O_N^*$ we recover the crossed product model of Bichon and Dubois-Violette \cite{bdv}. At $k=4$ we can use $m=2$ as well. Thus in addition to multiplying the $3$ orthogonal quantum groups by $\mathbb Z_4$ we have $3$ more liberations, using $2$ matrices instead of one.
+
+Let us turn to the complex bistochastic group $C_N$. Here we can recover $z$ from $u$, and then recover all the matrices $x_r$. Indeed, we have
+\[
+ z=\sum_j u_{ij},\qquad x_0=uz^{-1},\qquad x_r=z^r x_0z^{-r}.
+\]
+Moreover, we can now decide independently at each distance whether the corresponding matrices should commute entrywise.
+
+\begin{introthm}
+The easy liberations of $\mathbb Z_k C_N$, with $k=1,2,\ldots,\infty$, are given by $u=x_0z$ with the ordinary shift and the following choices.
+\[
+ \begin{array}{|c|c|c|}
+\hline
+ \text{vertices}&\text{graph}&\text{group at each vertex}\\
+\hline
+ \mathbb Z_m,\ m\mid k&\text{arbitrary}&C_N,\ C_N^+\\
+\hline
+ \mathbb Z,\ k=\infty&\text{arbitrary}&C_N,\ C_N^+\\
+\hline
+\end{array}
+\]
+Here $m\geq1$ in the first case, and the graph is translation invariant in both cases.
+\end{introthm}
+
+For instance, $\mathbb Z_2 C_N$ has $6$ easy liberations. With one vertex we have $2$ choices, and with $2$ vertices we have the same $2$ choices and the additional choice of putting an edge or not.
+
+Finally, for the real bistochastic group $B_N$ we have the same freedom in choosing the graph, and the twist from the orthogonal case comes back.
+
+\begin{introthm}
+The easy liberations of $\mathbb Z_k B_N$, with $k=1,2,\ldots,\infty$, are given by $u=x_0z$ with the following choices.
+\[
+ \begin{array}{|c|c|c|}
+\hline
+ \text{vertices}&\text{group at each vertex}&\text{shift}\\
+\hline
+ \mathbb Z_m,\ m\mid k&B_N,\ B_N^+&\text{ordinary}\\
+\hline
+ \mathbb Z_m,\ 2m\mid k&C_N,\ C_N^+&\text{twisted}\\
+\hline
+ \mathbb Z,\ k=\infty&B_N,\ B_N^+&\text{ordinary}\\
+\hline
+\end{array}
+\]
+Here $m\geq1$ in the first $2$ cases, and any translation invariant graph is allowed in all $3$ cases.
+\end{introthm}
+
+Thus $\mathbb Z_2 B_N$ has $8$ easy liberations. We have the $6$ ordinary choices as before, and the $2$ twisted choices with $m=1$, coming from $C_N,C_N^+$.
+
+In both bistochastic cases the common row sum gives $z$, so $C(G)=A\rtimes\widehat{\mathbb Z}_k$.
+
+Can we distinguish these quantum groups at a given $N$? For long words the partition vectors are linearly dependent. In the spirit of \cite{full,pure,iso} we have the following result.
+
+\begin{introthm}
+For each $N\geq3$ the list has no repetitions. If a partition gives a fixed vector for a tensor product of $u,\bar u$ at $N\geq3$, it gives a fixed vector in every dimension.
+\end{introthm}
+
+By a diagonal torus we mean the group dual obtained by setting the off-diagonal entries of the fundamental matrix equal to zero in a chosen basis. We use the original basis for the orthogonal and unitary groups and a real orthonormal basis starting with the normalized all-ones vector for the bistochastic groups.
+
+\begin{introthm}
+For $N\geq3$ each quantum group on the list is the smallest easy quantum group containing its diagonal torus in the indicated basis together with $O_N$ in the unitary and orthogonal cases, and $B_N$ in the bistochastic cases. It suffices to use a group dual with $2$ generators at each vertex and a shift.
+\end{introthm}
+
+We also obtain explicit counts. Write $\tau(n)$ for the number of positive divisors of $n$ and put
+\[
+ f(k)=\sum_{m\mid k}2^{1+\lfloor m/2\rfloor}\qquad(k=1,2,\ldots).
+\]
+For convenience put $f(k/2)=0$ for odd $k$.
+
+\begin{introthm}
+For $N\geq3$ and $k<\infty$ the numbers of easy liberations of $\mathbb Z_k O_N,\mathbb Z_k C_N,\mathbb Z_k B_N$ are respectively
+\[
+ 3\tau(k/2),\qquad f(k),\qquad f(k)+f(k/2),
+\]
+with $k$ even for $O_N$. For $U_N$ and $\mathbb T O_N$ there are countably infinitely many, and for $\mathbb T C_N$ and $\mathbb T B_N$ there are continuum many.
+\end{introthm}
+
+The paper is organized as follows. We discuss the classical versions, walks and parameters in Sections 1--3, and the graph products, shifts and common row sums in Sections 4--6. Sections 7--9 deal with the reconstruction for pairings. We give the classification and generators in Section 10, and discuss fixed dimensions and diagonal tori in Section 11.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank Claude for a useful report on this paper.
+
+\section{Classical versions}
+
+Let $(G,u)$ be a compact matrix quantum group. Given a classical group $L\subset U_N$, we would like to find all the easy quantum groups $G\subset U_N^+$ with $G_{class}=L$. For instance, for $L=U_N$ we can drop all commutation relations and simply ask that $u$ and $\bar u$ be unitary. This gives Wang's free unitary group $U_N^+$ \cite{wang}.
+
+We use the formalism of Woronowicz \cite{wor,wor2}. We write $u=(u_{ij})$ for the fundamental representation, $\bar u=(u_{ij}^*)$, and $u^+=u$, $u^-=\bar u$. For a word $w$ in the signs we denote by $u^{\otimes w}$ the corresponding tensor product, in the indicated order.
+
+\begin{defn}
+An easy liberation of $L$ is an easy quantum group $G$ satisfying
+\[
+ L\subset G\subset U_N^+,\qquad G_{class}=L,
+\]
+where $C(G_{class})$ is obtained from $C(G)$ by imposing commutativity on the generators.
+\end{defn}
+
+We recall the notion of easiness from \cite{easy,bs} and from the work of Tarrago and Weber \cite{twq,tw}. We associate to a partition $p$ of the positions of $w$ the vector
+\[
+ \xi_p=\sum_{i:\,p\leq\ker i}e_{i_1}\otimes\ldots\otimes e_{i_n}.
+\]
+Thus $i$ is a multi-index, constant on each block of $p$, and the indices of different blocks need not be distinct. The signs belong to the word, and do not enter the formula for the vector. For example, on $+-+-$ we can use the following $2$ vectors.
+\[
+ \sum_{i,j}e_i\otimes e_i\otimes e_j\otimes e_j,\qquad
+ \sum_{i,j}e_i\otimes e_j\otimes e_i\otimes e_j
+\]
+The first is fixed by $U_N^+$. The second is fixed by $\mathbb T O_N$, and need not be fixed by $U_N$.
+
+\begin{defn}
+We call $G$ easy when we have a category $\mathcal C$ of two-colored partitions such that
+\[
+ Fix(u^{\otimes w})=span\{\xi_p\mid p\in\mathcal C(w)\}
+\]
+for every word $w$. We use the same category as $N$ varies.
+\end{defn}
+
+Equivalently we can prescribe a list of fixed vectors of this type, and take the universal quantum group subject to these relations. Indeed Woronowicz's Tannakian duality \cite{wor2} gives the category obtained by tensor products, compositions, adjoints and linear combinations, starting with the prescribed maps and the duality maps. For partitions these operations before taking linear combinations give partitions, up to powers of $N$ coming from closed components. Turning a leg changes its sign. Thus it suffices to work on one row, going around a circle, with normalized signs.
+
+We will use the distinction between recognizing a partition in all dimensions and recognizing it in a specified dimension.
+
+\begin{lem}\label{stable}
+If $\xi_p$ is fixed for the quantum group of $\mathcal C$ in all dimensions, then $p\in\mathcal C$. In fact for a word of length $n$ it suffices to test one $N\geq n$.
+\end{lem}
+\begin{proof}
+For these dimensions the vectors obtained by requiring $\ker i=q$, for all partitions $q$ of the $n$ positions, are nonzero and mutually orthogonal. Passing to the vectors $\xi_p$ amounts to summing over $q\geq p$. This change of basis is triangular with diagonal $1$.
+\end{proof}
+
+Consider the vector $\eta=N^{-1/2}(1,\ldots,1)^t$ and the groups
+\[
+ B_N=\{g\in O_N\mid g\eta=\eta\},\qquad C_N=\{g\in U_N\mid g\eta=\eta\}.
+\]
+In a real orthonormal basis starting with $\eta$ these groups are $O_{N-1},U_{N-1}$ acting on $\eta^\perp$ and fixing $\eta$. We use $B_N^+,C_N^+$ with the same convention. For $k<\infty$ we identify $\mathbb Z_k$ with the $k$-th roots of unity, and we put $\mathbb Z_\infty=\mathbb T$. Thus $\mathbb Z_k B_N$ is obtained by multiplying the matrices in $B_N$ by the scalars in $\mathbb Z_k$. Since $-1\in O_N$, we take $k$ even or infinite for $O_N$.
+
+We first check what the inclusion $B_N\subset G$ means for the blocks of a partition.
+
+\begin{lem}\label{smallclass}
+For $N\geq3$ a partition vector fixed by $B_N$ has blocks of size at most $2$. If it is fixed by $O_N$ it has only pairs.
+\end{lem}
+\begin{proof}
+Over the real group reorder the factors to group the blocks together. Each individual block vector must be taken to a multiple of itself. For a block of size $l$ its polynomial on real vectors is $\sum_i x_i^l$. For $B_N$ the multiple is $1$ by evaluating at $\eta$. For $l>2$ the bound
+\[
+ \left|\sum_i x_i^l\right|\leq\sum_i |x_i|^l\leq1,\qquad \|x\|=1
+\]
+is strict in the last inequality as soon as $2$ coordinates are nonzero. But $2\eta\eta^t-1\in B_N$ sends $e_1$ to such a vector. Finally $O_N$ does not preserve the line of a singleton.
+\end{proof}
+
+We can now prove Theorem A from the introduction.
+
+\begin{thm}\label{branch}
+For $N\geq3$ an easy quantum group $G\subset U_N^+$ contains $B_N$ precisely when all blocks have size at most $2$. In this case
+\[
+ G_{class}\in\{U_N,\ \mathbb Z_k O_N,\ \mathbb Z_k C_N,\ \mathbb Z_k B_N\},
+\]
+with $k=1,2,\ldots,\infty$, even or infinite for $O_N$. The first $2$ cases correspond to pairings, and the last $2$ to pairs and singletons.
+\end{thm}
+\begin{proof}
+One implication follows from Lemma~\ref{smallclass}. Conversely $B_N$ fixes the vectors of all pairs and singletons, and $O_N$ fixes those of all pairings.
+
+By tensoring and taking duals, the sums $\sigma(w)$ of the signs of the partitions in $\mathcal C$ form a subgroup of $\mathbb Z$. The scalars in $G$ are the $z$ satisfying $z^{\sigma(w)}=1$ for all these sums, and hence form a group $\mathbb Z_k$.
+
+For $g\in G_{class}$ we can reorder the tensor factors by blocks. Each block vector is preserved up to a scalar. An equal-sign pair requires $gg^t$ to be scalar, so $g\in\mathbb T O_N$. An opposite-sign pair imposes nothing. With singletons one has $g\eta=z\eta$, and in the real case the orthogonal factor can be chosen to fix $\eta$ by changing its overall sign. This leaves exactly the stated scalar extensions. For opposite-sign pairs alone we have $k=\infty$.
+\end{proof}
+
+This agrees with the classification of Tarrago and Weber \cite{twq}, in the matrix formulation of Maa\ss en \cite{maassen}.
+
+Following Mang and Weber \cite{mwn1,mwn2}, we write $\mathcal O$ for $O_N\subset G$ and $\mathcal B$ for $B_N\subset G$ with $O_N\not\subset G$. In $\mathcal B$ rotate a singleton to the first position and turn the other legs upstairs. Composing with the adjoint gives a multiple of the projection $\eta\eta^t$. Thus $u\eta\eta^t=\eta\eta^tu$, or equivalently
+\[
+ \sum_j u_{ij}=\sum_j u_{jl}=z
+\]
+for all $i,l$. The restriction of $u$ to $\mathbb C\eta$ gives the unitary $z$, with $\Delta(z)=z\otimes z$.
+
+\section{Heights and crossings}
+
+We will keep track of the scalar part of the fundamental representation by means of a walk on $\mathbb Z$. The convention regarding the height of a down step will be important. We use the same convention as for the supports in \cite{full}.
+
+\begin{defn}\label{height}
+Read a word $w=e_1\ldots e_n$ from left to right, starting at $0$. We call
+\[
+ b_i=e_1+\ldots+e_i,\qquad h_i=\min(b_{i-1},b_i)
+\]
+the endpoint and the height of step $i$, respectively, with $b_0=0$.
+\end{defn}
+
+For instance, on the word $++-+--$ the heights are $0,1,1,1,1,0$. We draw the walk together with the pairing which matches the $2$ outside steps and uses an alternating crossing at height $1$.
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.67cm,thick]
+\draw[gray!45] (0,0)--(6,0) (0,1)--(6,1) (0,2)--(6,2);
+\draw[blue] (0,0)--(1,1) (5,1)--(6,0);
+\draw[magenta] (1,1)--(2,2)--(3,1)--(4,2)--(5,1);
+\foreach \x/\y in {0/0,1/1,2/2,3/1,4/2,5/1,6/0}\fill (\x,\y) circle(1.7pt);
+\foreach \x/\a in {.5/0,1.5/1,2.5/1,3.5/1,4.5/1,5.5/0}\node at (\x,-.45) {$\a$};
+\begin{scope}[xshift=7.6cm]
+\draw[blue] (0,0) .. controls (0,3) and (5,3) .. (5,0);
+\draw[magenta] (1,0) .. controls (1,1.65) and (3,1.65) .. (3,0)
+ (2,0) .. controls (2,1.65) and (4,1.65) .. (4,0);
+\foreach \x/\a in {0/+,1/+,2/-,3/+,4/-,5/-}{\fill (\x,0) circle(1.7pt);\node at (\x,-.45) {$\a$};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+In the terminology of Mang and Weber \cite{mwn1}, the color distance from a leg $i$ to a later leg $j$ is
+\[
+ \delta(i,j)=h_j-h_i=\frac{e_i+e_j}{2}+\sum_{i<l<j}e_l .
+\]
+For an arc across the cut we continue the walk, adding $\sigma(w)$ to the height on the next copy. This makes the arc formula independent of the cut. In particular, if the total sum is zero the heights on the circle are defined up to translation.
+
+\begin{defn}\label{data}
+We write $Z(\mathcal C)=(F,V,\Sigma,L,K,X)$ for the following sets of integers, taken over all the partitions in the category.
+\begin{enumerate}
+\item $F$ consists of the block sizes, $V$ of the sums of signs on blocks and $\Sigma$ of the total sums.
+\item $L,K$ consist of the distances between successive distinct legs of a block in cyclic order, for equal and opposite signs respectively.
+\item $X$ consists of the distances between any legs of $2$ crossing blocks.
+\end{enumerate}
+Here $2$ blocks cross when $4$ of their legs occur in the order $a,b,a,b$ around the circle.
+\end{defn}
+
+For a choice $Q$ of the $6$ sets, let $R_Q$ consist of the partitions passing these tests, meaning that all the values occurring belong to the prescribed sets. We have
+\[
+ \mathcal C\subset R_{Z(\mathcal C)}.
+\]
+To understand the difficulty of the converse, observe that $L,K,X$ are obtained by taking unions. For instance $X$ remembers individual crossings, with no information as to what other crossings occurred in the same picture.
+
+We recall a few operations which allow us to separate the information. We use a star on a word or a row for reversal with a change of all signs.
+
+\begin{lem}\label{moves}
+In any category we can perform the following operations on a circular row.
+\begin{enumerate}
+\item Erase adjacent opposite signs, joining their blocks if different.
+\item Double a consecutive interval $J$, obtaining $JJ^*$, with the blocks meeting the complement continued across the $2$ copies. Internal blocks are copied separately.
+\item Insert a row of the category in any gap. In particular we can insert a row of prescribed total sum in $\Sigma$.
+\end{enumerate}
+If there is a singleton, we can also disconnect any individual leg, keeping its sign and position.
+\end{lem}
+\begin{proof}
+The first operation contracts with a duality pair. For the second, turn the complement upstairs, obtaining a map $T$, and form $TT^*$. A block meeting the upper row is continued through that row, which gives the rule. For the third, rotate, tensor and rotate back. Finally doubling the interval consisting of a singleton gives the projection onto $\mathbb C\eta$, up to a scalar. Applying the projection on a leg disconnects it. These are the operations of Tarrago and Weber \cite{tw} and Mang and Weber \cite{mwn2}.
+\end{proof}
+
+One application will be used repeatedly. If an arc is to be studied, we cut outside the arc and tensor a row of opposite total sum. We can thus work at total sum zero without changing the arc. We can also reduce any interval to a string of one sign, of length the absolute value of its sum, by the first operation. When the ends of the interval are to be kept we reduce only its interior.
+
+\begin{lem}\label{orient}
+For pairings, a positive value $m$ in $L$ can be realized by a pair $++$ of distance $m$ on a row of sum zero. A value $0$ in $L$ forces the partition
+\[
+ a^+ b^- a^+ b^-
+\]
+where equal letters indicate paired positions.
+\end{lem}
+\begin{proof}
+Complete the row to sum zero as just explained. The complementary arc changes the sign of the distance. Passing to the starred row changes the signs of the legs, and we can again choose either arc. This proves the first assertion. In the second case take the signs $++$. The open arcs both have sum $-1$. Reduce each to a single minus. The $2$ surviving minus legs must be paired to each other.
+\end{proof}
+
+The partition just obtained is the flip on $u\otimes\bar u$ as an endomorphism, and its rotation gives the flip on $\bar u\otimes u$. It says that
+\[
+ u_{ij}u_{kl}^*=u_{kl}u_{ij}^*,\qquad
+ u_{ij}^*u_{kl}=u_{kl}^*u_{ij}.
+\]
+In particular the flip exchanges indices while the signs stay in their positions. We will use the distinction between this operation and crossing a $+$ strand with a $-$ strand which keeps its own sign.
+
+\section{The Mang--Weber parameters}
+
+The matrices are indexed by $\mathbb Z_m$, and the shift is implemented by the generator of $\widehat{\mathbb Z}_k$. Its order $k$ need not coincide with the period $m$.
+
+\begin{defn}\label{table}
+With $\mathbb Z_0=\mathbb Z$, we use the following $3$ rules for pairing steps. The columns $K,L$ give the allowed differences of heights for opposite and equal signs respectively.
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+ \text{rule}&\text{range}& K& L\\
+\hline
+ U&m\geq0&m\mathbb Z&\emptyset\\
+\hline
+ O&m\geq0&m\mathbb Z&m\mathbb Z\\
+\hline
+ T&m\geq1&2m\mathbb Z&m+2m\mathbb Z\\
+\hline
+\end{array}
+\]
+In particular each pair uses one vertex of $\mathbb Z_m$. We call $T$ the twisted rule.
+\end{defn}
+
+For $T$ write $h=r+jm$, $0\leq r<m$. The sign to be used at $r$ is $(-1)^j e$, for a step of sign $e$. The rule then says that the $2$ signs used at $r$ must be opposite. For $U$ use the original signs, and for $O$ ignore the signs.
+
+Use a symmetric set $X=-X\subset\mathbb Z$, invariant by translation by $m$. Our graph on $\mathbb Z_m$ joins distinct vertices $r,t$ when $t-r\in X$, and we record separately whether $0\in X$. This last convention distinguishes a classical from a free matrix at a vertex. Write
+\[
+ X_D=\mathbb Z-(D\cup(-D))
+\]
+for $D\subset\{1,2,\ldots\}$ closed under addition, allowing $D=\emptyset$.
+
+\begin{samepage}\begin{defn}\label{list}
+In the following tables we require $k\mid\sigma(w)$, with $\infty\mid n$ precisely when $n=0$. The pairs follow Definition~\ref{table}, and any $2$ crossing blocks must have their difference of heights in $X$. A star allows any symmetric set $X$ invariant by translation by $m$. For $\mathcal O$ use only pairings. For $\mathcal B$ allow singletons as well as pairs.
+\[
+\begin{array}[t]{|c|c|c|c|c|}
+\hline
+ \mathcal O&\text{rule}&m&k&X\\
+\hline
+ 1&O&\geq1&2m\mid k&\mathbb Z\\
+\hline
+ 2&T&\geq1&2m\mid k&\mathbb Z\\
+\hline
+ 3&T&\geq1&2m\mid k&\mathbb Z-m\mathbb Z\\
+\hline
+ 4&U&\geq1&\infty&\mathbb Z\\
+\hline
+ 5&O&0&\infty&X_D\\
+\hline
+ 6&U&0&\infty&X_D\\
+\hline
+ 7&U&0&\infty&X_D-\{0\}\\
+\hline
+\end{array}
+\qquad
+\begin{array}[t]{|c|c|c|c|c|}
+\hline
+ \mathcal B&\text{rule}&m&k&X\\
+\hline
+ 8&O&\geq1&m\mid k&*\\
+\hline
+ 9&T&\geq1&2m\mid k&*\\
+\hline
+ 10&U&\geq1&m\mid k&*\\
+\hline
+ 11&O&0&\infty&*\\
+\hline
+ 12&U&0&\infty&*\\
+\hline
+\end{array}
+\]
+We denote the resulting sets of partitions by $R_Q$.
+\end{defn}\end{samepage}
+
+The numbering is that of the first $12$ rows of the table of Mang and Weber \cite{mwn2}. We use $m\mid\infty$ for every $m\geq1$. Thus the first $3$ rows include liberations of $\mathbb T O_N$ with a finite period $m$.
+
+\begin{prop}\label{prior}
+Each $R_Q$ is a category of partitions. Conversely the partitions $\mathcal C$ of an easy quantum group $B_N\subset G\subset U_N^+$ satisfy
+\[
+ \mathcal C\subset R_Q,\qquad Q=Z(\mathcal C),
+\]
+where $Q$ occurs in the tables, with the $6$ entries read as in Definition~\ref{data}.
+\end{prop}
+\begin{proof}
+These are the construction theorem of Mang and Weber \cite{mwn1} and the parameter theorem of Mang and Weber \cite{mwn2}, Definition 2.5 and Theorem 9.1. Their table has $14$ rows. The last $2$ have $F=\mathbb N$, corresponding to their case $\mathcal S$, excluded here by Lemma~\ref{smallclass}.
+
+Their parameter $s$ is our $\Sigma$. For $k<\infty$ we have $\Sigma=k\mathbb Z$, so that
+\[
+ s=2um\mathbb Z\quad\longleftrightarrow\quad 2m\mid k,\qquad
+ s=um\mathbb Z\quad\longleftrightarrow\quad m\mid k,
+\]
+where in each case $u$ ranges over the positive integers. The value $u=0$ gives $\Sigma=\{0\}$, or $k=\infty$.
+
+In $\mathcal O$ we have $F=\{2\}$ and $V=\{0\}$ for $U$, with $\pm2$ added for $O,T$. In $\mathcal B$ add $1$ to $F$ and $\pm1$ to $V$. The conditions on $K,L$ are precisely the $3$ pairing rules.
+
+For $m>0$ the forbidden residues in the second table can be specified by selecting any subset of $0,\ldots,\lfloor m/2\rfloor$ and including its negatives. Their $D_m$ is the resulting set of forbidden distances. Its complement gives the starred entries for $m>0$. For $m=0$ the forbidden distances are arbitrary up to sign in $\mathcal B$, whereas in rows $5$--$7$ the forbidden positive distances form the semigroup $D$. All tests are independent of the cut since the total sum is a multiple of the relevant period, including $2m$ in the twisted case.
+\end{proof}
+
+Let $G$ be given, with partitions $\mathcal C$, and let $H$ be the quantum group defined by $R_{Z(\mathcal C)}$. We have
+\[
+ \mathcal C\subset R_{Z(\mathcal C)}\qquad\Longrightarrow\qquad H\subset G.
+\]
+We have to prove that $G\subset H$, and that every prescribed value occurs. For crossings in rows $5$--$7$ this will use the additivity of $D$.
+
+We illustrate the meaning of the twist. For $m=3$ we have
+\[
+\begin{array}{|c|r|r|r|r|r|r|r|r|r|}
+\hline
+ h&-2&-1&0&1&2&3&4&5&6\\
+\hline
+ r&1&2&0&1&2&0&1&2&0\\
+\hline
+ \text{sign on a positive step}&-&-&+&+&+&-&-&-&+\\
+\hline
+\end{array}
+\]
+Thus on the word $++++++$ we can pair $1$ with $4$, $2$ with $5$ and $3$ with $6$, provided $k\mid6$. These pairs can cross even in row $3$, since they occupy different vertices. In fact for the twisted rule the signs read on a fixed vertex always alternate, a fact we will use in the reconstruction.
+
+\section{Graph products}
+
+We would like to construct our quantum groups directly from the graphs. For this purpose we use the graph products of Caspers and Fima \cite{cf}. For related commutation relations between the generators see also Speicher and Weber \cite{sw}.
+
+\begin{defn}
+Given a graph on $I$ and compact quantum groups $G_r$ at its vertices, form the full free product of the $C(G_r)$ and impose
+\[
+ [C(G_r),C(G_t)]=0
+\]
+for each edge $\{r,t\}$. With the coproducts of the factors this is the full algebra of the graph product.
+\end{defn}
+
+The graph without edges gives the free product of Wang \cite{wang}. With all the edges we obtain commuting copies. For an infinite graph any calculation involving finitely many vertices takes place on the corresponding induced subgraph. Indeed one can retract onto these factors by the counits on the others, using the full algebras.
+
+Take representations $v_1,\ldots,v_n$, where $v_i$ comes from the vertex $r_i$. For a block $A$ of positions with common vertex $r$, take a fixed vector for the ordered tensor product of its representations in $G_r$. Given a partition into such blocks we put these vectors in their respective positions. This last operation just specifies a vector in a Hilbert space. Permutation of tensor factors is not being assumed to be an intertwiner.
+
+\begin{lem}\label{graph}
+The fixed space of $v_1\otimes\ldots\otimes v_n$ in a graph product is spanned by the vectors just described, using partitions in which crossing blocks have distinct adjacent vertices.
+\end{lem}
+\begin{proof}
+For sufficiency choose a block with shortest span, measured from first to last position. Every other block having a leg strictly inside this span has a leg outside it, and crosses the chosen block. We may therefore bring its legs past those of the chosen block by the edge commutations. More precisely, we move the legs of the chosen block to the left of the intervening legs, without changing the order of either list. Now apply its fixed vector equation and continue by induction.
+
+For the converse recall that a word of vertices is reduced if we cannot bring $2$ occurrences of the same vertex together by using the commutations given by the edges. Equivalently, no $2$ successive visits to one vertex have only neighbors of that vertex between them. By Theorem 4.4 of Caspers and Fima \cite{cf}, a reduced tensor product of $n\geq1$ nontrivial irreducible representations is irreducible and nontrivial. In particular it has no fixed vector.
+
+We argue by induction on $n$, allowing arbitrary representations at each position. Decompose each into irreducibles. A trivial constituent can be taken out as a singleton. If the remaining word is reduced the assertion follows from the quoted theorem. Otherwise move $2$ occurrences of the same vertex together, by flips across neighbors, and treat their product as one representation at this vertex. Apply induction and expand this position into the $2$ adjacent positions of the same block. This introduces no new crossing. In returning through a flip only the $2$ blocks incident to that flip can acquire a crossing with each other, and their vertices are adjacent. The constituent inclusions used at the beginning are intertwiners at the respective vertices and can be absorbed in the block vectors. This proves the assertion.
+\end{proof}
+
+For the free versions in the table below we keep the matrix conditions and drop commutativity.
+
+\begin{prop}\label{vertex}
+At a vertex we can use the following fundamental matrices, with the corresponding rules for fixed vectors.
+\[
+\begin{array}{|c|c|c|}
+\hline
+ \text{classical}&\text{free}&\text{partitions}\\
+\hline
+ U_N&U_N^+&\text{opposite-sign pairs}\\
+\hline
+ O_N&O_N^+&\text{pairs}\\
+\hline
+ C_N&C_N^+&\text{singletons and opposite-sign pairs}\\
+\hline
+ B_N&B_N^+&\text{singletons and pairs}\\
+\hline
+\end{array}
+\]
+Use all the indicated partitions in the classical column, and the noncrossing ones in the free column. In the graph product use these rules on each vertex, allowing crossings between different vertices precisely along the edges.
+\end{prop}
+\begin{proof}
+For a single vertex this is known from \cite{bs} and Tarrago and Weber \cite{twq,tw}. The formulas for the spans hold for all $N$. In Lemma~\ref{graph} expand each block vector in these vectors. A crossing between parts of different blocks requires the original blocks to cross.
+
+Conversely, given a partition as in the statement, remove a block of shortest span as above. If it crosses a block on its own vertex, the matrix at that vertex is classical and the same commutations are available. This gives the fixed vector equation.
+\end{proof}
+
+For example, consider the path of length $2$ with vertices $0,1,2$ and free orthogonal matrices $x_0,x_1,x_2$. In $x_0\otimes x_1\otimes x_0\otimes x_1$ we can use the crossing vector. Replacing $1$ by $2$ is impossible. Indeed we can make $x_0,x_2$ diagonal with $2$ free reflections in the first position and units elsewhere. The crossing would make these reflections commute. We will use this elementary distinction in fixed dimension.
+
+\section{The shift construction}
+
+Fix a row of Definition~\ref{list}. We put identical matrix quantum groups at the vertices of $\mathbb Z_m$, using the following choices in Proposition~\ref{vertex}.
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+ &U&O&T\\
+\hline
+ \mathcal O&U_N&O_N&U_N\\
+\hline
+ \mathcal B&C_N&B_N&C_N\\
+\hline
+\end{array}
+\]
+Use the displayed classical group for $0\in X$, and its free version otherwise. Denote by $A$ the algebra of the graph product and by $x_r$ the fundamental matrix at $r$. We use $N$ coordinates also in the bistochastic case.
+
+\begin{defn}\label{model}
+For $m>0$ extend the matrices to all integer indices by the rule
+\[
+ x_{r+m}=x_r\quad(U,O),\qquad x_{r+m}=\bar x_r\quad(T).
+\]
+For $m=0$ they are already indexed by $\mathbb Z$. Let $\alpha$ shift the indices by $1$, and form
+\[
+ A\rtimes_\alpha\widehat{\mathbb Z}_k,\qquad z x_r z^*=x_{r+1},\qquad u=x_0 z,
+\]
+where $z$ implements the shift. We denote the quantum group generated by the coefficients of $u$ by $G_Q$.
+\end{defn}
+
+Here the conjugation in the twisted rule is entrywise. Sending the fundamental matrix of $U_N$ or $U_N^+$ to its conjugate is an involutive quantum group automorphism, and the same holds with the bistochastic condition. The translation preserves the graph, and $\alpha^k=1$ when $k<\infty$. Thus the prescription gives an action of $\widehat{\mathbb Z}_k$. The coproduct extends by $\Delta(z)=z\otimes z$, because the action preserves the coproduct. On the algebraic crossed product the antipode extends by $S(z)=z^{-1}$. These formulas give a compact quantum group, with the algebra generated by $u$ corresponding to its indicated matrix quotient. Indeed $u$ and $\bar u=z^*\bar x_0$ are unitary and
+\[
+ \Delta(u_{ij})=\sum_l u_{il}\otimes u_{lj}.
+\]
+We use the full crossed product. The intertwiners can be computed in its polynomial Hopf algebra.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,thick]
+\foreach \x/\l in {0/{x_0},1/{x_1},2/{x_2},3/{\bar x_0},4/{\bar x_1},5/{\bar x_2},6/{x_0}}{
+\node at (\x,0) {$\l$};}
+\foreach \x in {0,1,2,3,4,5}{\draw[->,magenta] (\x+.2,0)--(\x+.8,0);}
+\draw[blue,->] (0,.26) .. controls (0,1.05) and (3,1.05) .. (3,.26);
+\draw[blue,->] (3,-.26) .. controls (3,-1.05) and (6,-1.05) .. (6,-.26);
+\node at (1.5,1.08) {$\alpha^3$};
+\node at (4.5,-1.08) {$\alpha^3$};
+\end{tikzpicture}
+\end{center}
+
+This is the twist for $m=3$. The points at distance $3$ use the same coefficient algebra. In particular with free matrices we cannot let the corresponding strands cross freely.
+
+\begin{thm}\label{realization}
+The fixed spaces of the matrix $u=x_0z$ are given by
+\[
+ Fix(u^{\otimes w})=span\{\xi_p\mid p\in R_Q(w)\}
+\]
+in every dimension. In case $\mathcal B$ the entries of $u$ generate the entire crossed product.
+\end{thm}
+\begin{proof}
+Write $x_r^+=x_r,\ x_r^-=\bar x_r$. The formula for an individual coefficient is
+\[
+ (u^{\otimes w})_{ij}
+ =(x_{h_1}^{e_1})_{i_1j_1}\ldots(x_{h_n}^{e_n})_{i_nj_n}z^{\sigma(w)}.
+\]
+Indeed a positive step uses $x_0z$, and a negative step uses $z^{-1}\bar x_0$. Moving each shift to the right gives exactly the smaller of the $2$ adjacent heights. If $k\nmid\sigma(w)$ there can be no fixed vector, by applying the counits on the vertices and retaining $z$.
+
+In the other case the last factor disappears. The copy of $A$ in the crossed product is faithful, so we are computing an ordinary fixed space of the graph product. In rule $T$ the signs at a vertex are changed on alternate turns, exactly as in Definition~\ref{table}. Proposition~\ref{vertex} gives all the assertions about blocks and crossings. This proves the formula. When the matrices fix $\eta$, the row sums of $u$ recover $z$. Hence we recover $x_0$ and all its translates.
+\end{proof}
+
+Let us explain why the model gives the full $C^*$-algebra. For the easy liberations of $U_N$ associated to a semigroup $D$, Mang \cite{mang} obtained injectivity at the polynomial and reduced levels and raised the question of injectivity at the universal level. We can answer this question by passing to the discrete duals.
+
+\begin{prop}\label{universal}
+For compact quantum groups $G,P$, an inclusion of Hopf $*$-algebras
+\[
+ Pol(G)\subset Pol(P)
+\]
+induces an inclusion $C^u(G)\subset C^u(P)$ of their universal $C^*$-algebras.
+\end{prop}
+\begin{proof}
+Each irreducible representation of $G$ stays irreducible over $P$, since the intertwiner equations only involve the coefficients in $Pol(G)$. In the same way, inequivalent representations stay inequivalent. Thus we can restrict to the corresponding matrix blocks,
+\[
+ l^\infty(\widehat P)\to l^\infty(\widehat G),\qquad
+ (a_r)_{r\in Irr(P)}\to (a_r)_{r\in Irr(G)}.
+\]
+This normal surjection respects the coproduct, since the decomposition of a tensor product of representations of $G$ is unchanged over $P$. Hence $\widehat G$ is an open quantum subgroup of $\widehat P$. By Theorem 3.2 of Kalantar, Kasprzak, Skalski and So\l tan \cite{kkss} the dual map on universal $C^*$-algebras is injective. On the matrix coefficients this is the given inclusion.
+\end{proof}
+
+Apply this to the Hopf $*$-algebra generated by the entries of $x_0z$ inside the polynomial algebra of the crossed product. A representation of the latter amounts to representations of the vertex algebras commuting along the edges, together with a unitary implementing the shift and satisfying $z^k=1$ for $k<\infty$. Its universal completion is therefore the full crossed product. Thus
+\[
+ C^u(G_Q)=C^*((x_0)_{ij}z)\subset A\rtimes_\alpha\widehat{\mathbb Z}_k
+\]
+for every row of the list.
+
+In case $\mathcal O$ the distinction between the matrix quantum group and the ambient crossed product matters. For example, take $m=1$ in row $1$. The algebra generated by $x_0 z$ gives $\mathbb Z_k O_N$, identifying the common sign. The ambient product still has both signs separately. This is the usual tensor complexification phenomenon. For complexification operations see \cite{free} and Gromada \cite{gromada}. At the other extreme row $7$ with $D=\{1,2,\ldots\}$ has no crossings. The only possible diagrams are the noncrossing opposite-sign pairings, which automatically have equal heights on pairs. Hence the construction gives $U_N^+$.
+
+More generally, row $4$ uses $m$ commuting copies of $U_N$ and the shift of infinite order, even when its action has finite order. Row $3$ uses $m$ commuting copies of $U_N^+$ with a conjugation at the end of each turn. In the first example the classical version is $U_N$, and in the second it is $\mathbb Z_k O_N$. These differences explain the need to keep track of the sign on returning to a vertex.
+
+Consider for instance the twisted shift with $m=2$, $k=4$ and $2$ independent classical unitary matrices $a,b$. We have
+\[
+ u=az,\qquad zaz^*=b,\qquad zbz^*=\bar a,\qquad z^4=1.
+\]
+On the positive word of length $4$ we obtain the coefficients of $a\otimes b\otimes\bar a\otimes\bar b$. This gives the fixed vector
+\[
+ \sum_{i,j}e_i\otimes e_j\otimes e_i\otimes e_j
+\]
+although the pair of positive legs alone gives no fixed vector. In contrast, the word $+-+-$ uses only $a,\bar a,a,\bar a$. Its alternating crossing would require $a_{ij}\bar a_{kl}=a_{kl}\bar a_{ij}$ for arbitrary unitary matrices, which fails already on diagonal matrices. Thus the same drawing with $2$ different sign choices distinguishes this twist from the ordinary orthogonal model of period $2$.
+
+\section{The common row sum}
+
+Let us start the reconstruction with the bistochastic case $\mathcal B$. We have an invariant line but we need not have an invariant vector. With $z$ the common row sum, put
+\[
+ x=uz^{-1},\qquad x_r=z^r x z^{-r}\quad(r\in\mathbb Z).
+\]
+These are biunitaries fixing $\eta$. At this stage the $x_r$ are simply matrices over $C(G)$. In particular we need not assume any independence of their entries at different heights.
+
+\begin{lem}\label{disconnected}
+In the fixed vector equation on a row $w$ with $k\mid\sigma(w)$, assuming $z^k=1$ for $k<\infty$, use the matrices $x_{h_i}^{e_i}$ of Theorem~\ref{realization}. Once the heights are known we can suppress the singletons. A single pair with matrices $A,B$ gives $B=\bar A$. $2$ crossing pairs satisfying this condition give commutation of their coefficient algebras.
+\end{lem}
+\begin{proof}
+The formula for moving $z$ to the right holds without any assumption on the $x_r$. Since $k\mid\sigma(w)$, the last power of $z$ disappears once $z^k=1$ for finite $k$. A singleton gives a factor $\sqrt N\eta$, fixed by either matrix at the position. A pair gives $AB^t=1$, equivalent to $B=\bar A$ by unitarity.
+
+For a crossing the matrices are $A,B,\bar A,\bar B$. On the first $2$ positions use the unitary matrix $P$ with entries $P_{ik,jl}=A_{ij}B_{kl}$, and on the same space use $Q_{ik,jl}=B_{kl}A_{ij}$. The latter is also unitary, by conjugating the tensor product in reverse order by the flip. The fixed vector equation is
+\[
+ \sum_{j,l} A_{ij}B_{kl}A_{pj}^*B_{ql}^*
+       =\delta_{ip}\delta_{kq},
+\]
+or $PQ^*=1$. Hence $P=Q$. A coefficient commuting with all entries of a unitary matrix commutes with the entries of its inverse, by using the scalar matrix with this coefficient on the diagonal. This gives commutation with adjoints as well.
+\end{proof}
+
+We can now recover the graph and the shift from the relations between the matrices $x_r$.
+
+\begin{thm}\label{single}
+For an easy quantum group $G$ in case $\mathcal B$ we have
+\[
+ C(G)=A\rtimes_\alpha\widehat{\mathbb Z}_k,\qquad z=\sum_j u_{ij},
+\]
+with the matrices and graph of Definition~\ref{model}. Its partitions satisfy $\mathcal C=R_{Z(\mathcal C)}$.
+\end{thm}
+\begin{proof}
+Take $Q=Z(\mathcal C)$, and start with the quantum group of $\mathcal C$. By Lemma~\ref{moves} all the legs of any given row can be disconnected. The resulting equation is $z^{\sigma(w)}=1$, whence $z^k=1$ for $k<\infty$. Disconnecting all legs but $2$ on the same block gives, by Lemma~\ref{disconnected},
+\[
+ x_{r+d}=x_r\quad(d\in K),\qquad
+ x_{r+d}=\bar x_r\quad(d\in L)
+\]
+for all $r$, by conjugating with powers of $z$. Here one can start the row at the first leg of the arc, since the total power of $z$ is trivial. For $O$ this gives reality and period $m$, for $U$ just period $m$, and for $T$ the twist. A period of zero gives no restriction.
+
+The coefficient algebra is the same at the $2$ legs of a pair. It follows from the crossing test that the coefficient algebras commute at all distances in $X$, including commutativity at each vertex when $0\in X$.
+
+We have now obtained all defining relations of the crossed product, and so a morphism from it onto $C(G)$ carrying $x_0z$ to $u$. In the opposite direction Theorem~\ref{realization} and $\mathcal C\subset R_Q$ give a morphism from $C(G)$ onto the algebra generated by $x_0z$. This is the entire crossed product since $z$ is a row sum. The maps are inverse on generators. The equality of categories follows from Lemma~\ref{stable}.
+\end{proof}
+
+To prescribe the heights and signs of a few legs, fill the gaps with singletons, walking from the end of each prescribed step to the beginning of the next and finally returning to $0$.
+
+\begin{prop}\label{padded}
+In case $\mathcal B$ all the prescribed values in $Q$ occur in $R_Q$. Generators are the projection onto $\mathbb C\eta$, the row of $k$ positive singletons for $k<\infty$, and rows of sum zero obtained by filling in singletons around one pair for each required identification of matrices, or $2$ crossing pairs for each commutation.
+For $m>0$ one period or twist suffices, with reality in rule $O$ and one crossing for each allowed difference modulo $m$ up to sign.
+\end{prop}
+\begin{proof}
+For $K,L$ use the indicated heights and signs on one pair. For $X$ use opposite-sign pairs at heights $0,d$ with alternating block names. Singletons alone give the total sums. These rows realize the parameters and impose all the equations used in Theorem~\ref{single}. The converse follows from the model.
+\end{proof}
+
+For instance, in row $12$ we obtain liberations of $\mathbb T C_N$ by deciding independently for each $d=1,2,\ldots$ whether $x$ and $z^d x z^{-d}$ commute entrywise. We will see that with pairings alone we no longer have this freedom.
+
+\section{Transport along a walk}
+
+We turn to the easy quantum groups $O_N\subset G\subset U_N^+$. When $U_N\subset G$ all pairs have opposite signs, and we call them neutral. We can now prove Theorem B from the introduction.
+
+\begin{thm}[Mang and Weber]\label{neutral}
+The easy quantum groups $U_N\subset G\subset U_N^+$ are given by $u=x_0z$ with $k=\infty$ and the ordinary shift. We have
+\[
+ \begin{array}{|c|c|c|c|}
+\hline
+ \text{row}&4&6&7\\
+\hline
+ \text{vertices}&\mathbb Z_m,\ m\geq1&\mathbb Z&\mathbb Z\\
+\hline
+ \text{vertex group}&U_N&U_N&U_N^+\\
+\hline
+\end{array}
+\]
+with the complete graph in row $4$. In rows $6,7$ the forbidden positive distances form an arbitrary set $D$ closed under addition. The partitions are all the neutral pairings passing the distance and crossing tests.
+\end{thm}
+\begin{proof}
+This is the pair classification of Mang and Weber \cite{mw1,mw2}. In their notation the categories $\mathcal S_m$ for $m>0$ give row $4$. Their $\mathcal S_0$ consists of neutral pairings with equal heights at paired positions. Its subcategories are the $\mathcal I_D$ of the second paper, where one may include or exclude $0$ from the forbidden semigroup. This gives rows $6,7$. Theorem~\ref{realization} and Tannakian duality give the stated quantum groups.
+\end{proof}
+
+We now consider the liberations of the scalar extensions of $O_N$ with period $m>0$, in rows $1$--$3$. Write $E_{ij}$ for the endomorphism diagram connecting positions $i,j$ on each row, with all other strings vertical. This is a projection up to normalization.
+
+\begin{lem}\label{short}
+On $m+1$ positive steps the category contains $E_{1,m+1}$, with the middle $m-1$ strings vertical.
+\end{lem}
+\begin{proof}
+This is the projection used by Mang and Weber in the proof of Proposition 8.3 of \cite{mwn2}. Indeed $m\in L$. By Lemma~\ref{orient} use a pair $++$ of distance $m$, reduce the open arc between its legs and double the closed interval. The reduced arc consists of $m-1$ positive steps. A pair internal to it would have positive distance less than $m$, impossible by the table. All these steps therefore go through, as claimed.
+\end{proof}
+
+For $m>1$ put $b=m-1$ and let $P$ consist of $b$ positive steps. Use the outside excursions of $[0,b]$
+\[
+ D_0=-+,\qquad D_b=+-,
+\]
+which leave at $0,b$ respectively, using the same edge modulo $m$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.68cm,thick]
+\draw[gray,dashed] (-.4,0)--(7.4,0) (-.4,3)--(7.4,3);
+\draw[magenta,very thick] (0,0)--(1,-1)--(2,0) (5,3)--(6,4)--(7,3);
+\draw[blue,very thick] (2,0)--(5,3);
+\foreach \x/\y in {0/0,1/-1,2/0,3/1,4/2,5/3,6/4,7/3}\fill (\x,\y) circle(1.7pt);
+\node at (1,.56) {$D_0$};\node at (6,2.4) {$D_b$};
+\node at (3,1.9) {$P$};
+\node[left] at (-.4,0) {$0$};\node[left] at (-.4,3) {$b$};
+\end{tikzpicture}
+\end{center}
+
+By transporting a pair of positions past a word $W$ we mean the through partition
+\[
+ D_i W\ \to\ W D_j
+\]
+which leaves the indices of $W$ unchanged in their order, and sends the $2$ remaining indices in order from $D_i$ to $D_j$. In particular the first strand is sent to the first strand and the second to the second, even when their signs change.
+
+\begin{lem}\label{transport}
+For $b>0$ the category contains the transport from $D_i W$ to $W D_j$ for every walk $W$ in $[0,b]$ from $i$ to $j$, with $i,j\in\{0,b\}$.
+\end{lem}
+\begin{proof}
+First take $W=P$ from $0$ to $b$. Bend the outer legs of Lemma~\ref{short}. Indeed, writing $Y$ for the middle string of distinct names, the circular row is
+\[
+ a^+Y a^+c^-Y^* c^- .
+\]
+Starting at the last leg we have $c^-a^+Y$ followed by $a^+c^-Y^*$. The latter is the dual of $Yc^+a^-$. This is the required transport, up to taking the adjoint. For the reverse traversal, insert $P^*P$ on the left of $D_b P^*$ by the duality map, apply the inverse transport on the middle $P D_b$, and contract $P P^*$ on the right. This gives
+\[
+ D_b P^*\ \to\ P^*P D_b P^*\ \to\ P^*D_0 P P^*\ \to\ P^*D_0.
+\]
+The $P$ strings now run in reverse order, with the $2$ excursion indices still in order.
+
+Transports compose along concatenated walks by tensoring with the unused identity strings. Also, erasing a turn in the walk preserves the transport. Insert the duality pair at the input and contract it at the output, removing a closed loop. Hence we can use any alternating concatenation of full traversals of the strip, with arbitrary turns erased.
+
+To get an arbitrary walk, consider each of its reversals at an interior vertex. Extend the incoming run to the boundary in its direction and come back to this vertex before following the outgoing run. After making these insertions all reversals are at the boundary. The inserted trips can be erased from their ends inwards. A walk of length zero uses the identity. This proves the assertion.
+\end{proof}
+
+For example in the strip $[0,3]$ the walk $++-++$ comes from $+++---+++$. Extend the first run by one step and the descent down to $0$. Erasing the trips $+-$ at level $2$ and $-+$ at level $1$ gives back the original walk. The transports survive these erasures even though the signs on the transported indices differ at the $2$ ends.
+
+\begin{prop}\label{visits}
+On any word, the category contains $E_{ij}$ whenever $i,j$ are successive visits to a given height modulo $m$, in the linear order of the word.
+\end{prop}
+\begin{proof}
+After the first visit and up to the second, the walk stays between consecutive edges of the given residue. The intervening word $W$ is thus a walk in a translate of $[0,m-1]$ with endpoints on the boundary. Bend the transport of Lemma~\ref{transport} back to a projection. More explicitly, for the $2$ outside signs $e,f$ we need the cyclic row
+\[
+ a^e W a^f c^{-f} W^* c^{-e},
+\]
+where $W$ has distinct through names. Cut before the last position. The $2$ words of the resulting transport have outside excursions $(-e,e)$ and $(f,-f)$, exactly those pointing out of the strip at the start and end. Tensor with identities on the rest of the original word.
+
+For $m=1$ the intervening word is empty. The equal-sign projections follow from Lemma~\ref{short} and its dual, and the opposite-sign ones from duality.
+\end{proof}
+
+Thus, even though we are using a single matrix $u$, the elementary contractions acting on one residue can be used without affecting any of the other residues. This observation will also allow us to detect a crossing in the presence of arbitrary strings on other residues.
+
+\section{Separating the residues}
+
+For a walk of sum zero, each edge is traversed equally often in the $2$ directions. In particular every residue is visited an even number of times. In rule $T$ the signs used at a given residue alternate. Indeed, on returning through the same edge we reverse direction, whereas on continuing to the next edge of this residue we keep the direction and change the sign convention. Thus pairing opposite signs in the twisted rule amounts to joining odd visits to even visits, in the ordering at this residue.
+
+We first explain a useful consequence of Proposition~\ref{visits}. In this argument one can ignore the colors when specifying an endomorphism on the visits. It is the product of the available projections that supplies the correct colors.
+
+\begin{lem}\label{TL}
+On the ordered visits to one residue we can apply any noncrossing pairing with the same number of upper and lower legs, leaving all other positions vertical.
+\end{lem}
+\begin{proof}
+These are the elementary Temperley--Lieb diagrams. Recall the generation argument. Write $E_i$ for the elementary diagram joining positions $i,i+1$ at the top and at the bottom. A diagram with a single upper cap at $i,i+1$, a single lower cup at $j,j+1$ and the remaining strings through in order is obtained by running through the $E$'s from $i$ to $j$ in steps of $1$.
+
+For a general nonidentity diagram choose an adjacent upper cap and an adjacent lower cup. Move them to the last $2$ positions by the preceding diagrams. Between these diagrams put the diagram on $2$ fewer positions obtained by deleting the chosen cap and cup, extended by $2$ vertical strings at the right. This gives the required diagram, up to a loop. Induction and Proposition~\ref{visits} prove the result.
+\end{proof}
+
+We will move all visits to one residue into a single alternating word. For a pairing in $\mathcal C$ of total sum zero, cut just before a visit to the chosen residue, and denote the rotated word by $W$. Write $l$ for the number of visits to this residue. Put before $W$ an alternating word $A$ of length $l$ beginning with the first sign of $W$. All its steps have the desired residue, and its sum is zero. Thus in $AW$ we have $2l$ visits to the chosen residue, without any change to the other residues.
+
+\begin{lem}\label{transfer}
+The pairing induced on the selected visits of $W$ belongs to $\mathcal C$ on $A$. Conversely we may replace the pairing on these visits by any pairing in $\mathcal C$ on $A$, leaving all the other pairs unchanged.
+\end{lem}
+\begin{proof}
+Start with adjacent duality pairs on $A$. On the $2l$ visits in $AW$ use the following noncrossing endomorphism. Pair the first $l$ upper positions adjacently, send the last $l$ upper positions in order to the first $l$ lower positions, and pair the last $l$ lower positions adjacently. Here is the picture on these visits for $l=4$.
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.73cm,thick]
+\foreach \x in {0,...,7}{\fill (\x,0) circle(1.7pt);\fill (\x,2.4) circle(1.7pt);}
+\foreach \x in {0,2}{
+\draw[blue] (\x,2.4) .. controls (\x,1.65) and (\x+1,1.65) .. (\x+1,2.4);
+\draw[blue] (\x+4,0) .. controls (\x+4,.75) and (\x+5,.75) .. (\x+5,0);}
+\foreach \x in {0,...,3}\draw[magenta] (\x+4,2.4)--(\x,0);
+\node at (1.5,2.9) {$A$};\node at (5.5,2.9) {$W$};
+\node at (1.5,-.5) {$A$};\node at (5.5,-.5) {$W$};
+\end{tikzpicture}
+\end{center}
+By Lemma~\ref{TL} we can do this with the other strings vertical. The pairing in question is now on $A$ and disconnected from $W$. Erase the entire word $W$ by successive opposite signs, possible since its sum is zero. This proves extraction.
+
+For replacement keep the result of the transfer before erasing $W$, and erase $A$ instead. We now have adjacent pairs on the selected visits of $W$. Put the prescribed alternating pairing in front, apply the upside-down transfer diagram, and erase the resulting adjacent pairs on $A$. All loops give only scalar factors.
+\end{proof}
+
+We next discuss the pairings available on the alternating word. Positions of opposite parity on this word have opposite signs.
+
+\begin{lem}\label{six}
+The alternating crossing on $4$ legs gives all pairings on alternating words. The pairing $abcabc$ on the alternating word of length $6$ gives all pairings between opposite parities. Moreover, any crossing pairing between opposite parities on an alternating word yields $abcabc$ by contractions and rotation.
+\end{lem}
+\begin{proof}
+On the alternating word the $4$-leg crossing gives the adjacent transposition on $2$ indices, and its rotation does so with the other choice of first sign. Starting from adjacent pairs we obtain all pairings. For $abcabc$ we get the transposition of the first and third indices on $3$ consecutive positions. This gives independent permutations of the $2$ parity classes, and hence all pairings between them.
+
+Conversely, mark $2$ crossing pairs in the cyclic order $a,b,a,b$. Whenever a gap between successive marked positions has at least $2$ legs, contract $2$ adjacent legs inside it. The marked crossing stays in place, the signs still alternate and every pair still joins opposite parities. At the end the $4$ gaps have lengths $0$ or $1$. $2$ consecutive gaps have odd sum since the positions of either marked pair have opposite parity. Hence the lengths alternate between $0$ and $1$. The last $2$ unmarked legs are paired to each other, giving $abcabc$ up to rotation.
+\end{proof}
+
+The rotations in the preceding lemma allow either starting sign for both generators. To illustrate the distinction, the $2$ smallest pictures which we have to detect are
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.73cm,thick]
+\foreach \a/\b/\c in {0/2/magenta,1/3/blue}
+\draw[\c] (\a,0) .. controls (\a,1.8) and (\b,1.8) .. (\b,0);
+\foreach \a/\b in {0/+,1/-,2/+,3/-}{\fill (\a,0) circle(1.7pt);\node at (\a,-.4) {$\b$};}
+\begin{scope}[xshift=5.1cm]
+\foreach \a/\b/\c in {0/3/magenta,1/4/blue,2/5/brown}
+\draw[\c] (\a,0) .. controls (\a,2.1) and (\b,2.1) .. (\b,0);
+\foreach \a/\b in {0/+,1/-,2/+,3/-,4/+,5/-}{\fill (\a,0) circle(1.7pt);\node at (\a,-.4) {$\b$};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+with the $4$-leg picture forcing the $6$-leg one. The converse fails since the $6$-leg picture belongs to the category of neutral pairings. We can now finish the periodic case.
+
+\begin{thm}\label{periodic}
+If $Z(\mathcal C)$ belongs to one of rows $1$--$3$ of Definition~\ref{list}, then $\mathcal C=R_{Z(\mathcal C)}$.
+\end{thm}
+\begin{proof}
+Take first a prescribed pairing on a word of sum zero. We have at least one pairing of this word in $\mathcal C$, obtained by matching and erasing adjacent opposite signs, and then reversing the operations. We replace its restrictions to the residues one at a time by Lemma~\ref{transfer}.
+
+In row $1$ we have $0\in L$, so by Lemmas~\ref{orient} and \ref{six} every desired alternating pairing is available. In row $3$ the target on a single residue is noncrossing. It is therefore obtained by duality on the alternating word.
+
+In row $2$ the membership $0\in X$ gives a crossing within one residue. Complete its row to sum zero by tensoring with the dual row if necessary. Extract the pairing on that residue by Lemma~\ref{transfer}. The signs used there alternate and its pairs join opposite parities. Lemma~\ref{six} gives $abcabc$, and hence all the required replacements. This proves the assertion at total sum zero in the $3$ cases.
+
+Finally for a target $p$ of sum $t$, take any $q\in\mathcal C$ of sum $t$, possible by the definition of $\Sigma$. Then $p\otimes q^*$ passes the tests and has sum zero. It belongs to $\mathcal C$, and contracting the part $q^*$ with the corresponding cap gives $p$ up to loops.
+\end{proof}
+
+For example, at period $2$ and total sum zero the positive and negative steps in
+\[
+ +\,+\,+\,-\,-\,-
+\]
+visit the residues in order $0,1,0,0,1,0$. The visits to $0$ have signs $+,+,-,-$ but their signs after the twist are $+,-,+,-$. The pair joining the first $2$ visits to $0$ is therefore possible for the twisted rule, even though its $2$ original signs agree. To distinguish rows $2$ and $3$ we need $6$ visits to one residue. These are available already on the alternating word of length $6$.
+
+\section{The semigroup case}
+
+It remains to study the liberations of $\mathbb T O_N$ with $m=0$, in row $5$. The total sum is zero, every pair joins steps of exactly the same height, but the signs on these steps may agree. In this section we use the neutral part $\mathcal I$ of $\mathcal C$, obtained by keeping only the pairings with opposite signs on every pair. This is a category, being an intersection of categories.
+
+\begin{lem}\label{distance}
+In row $5$ we have $X(\mathcal I)=X(\mathcal C)$. In particular $\mathcal I$ consists of all the neutral pairings with equal heights on pairs and with crossings allowed by $X_D$.
+\end{lem}
+\begin{proof}
+The assertion away from zero is the reduction in the proof of Proposition 8.4 of Mang and Weber \cite{mwn2}. We include the argument. Write a crossing as
+\[
+ a\,Y\,b\,V\,a\,W\,b\,Z
+\]
+with signs suppressed and with the heights of $a,b$ distinct. Reduce $Y$ to one sign, that is, a monotone walk, possibly empty. This preserves the heights of the marked legs. Double the interval from the first $a$ to the second $a$, so that $b$ goes through and $a$ is copied separately. At the seam next to the first $a$ we now have the interval
+\[
+ b^*\,Y^*\,a^*\,a\,Y\,b .
+\]
+The end legs in this display are paired, and the $2$ middle legs belong to different pairs leaving the interval. Double this interval in turn. Its end pair is neutral, and so is every new through pair. Within $Y$ there is no pair because the heights are distinct. A pair between $Y$ and $Y^*$ has opposite signs. This accounts for all the pairs. The end pair crosses a through pair from the middle, realizing the same absolute distance. Both orientations of the distance occur since the sum is zero.
+
+At distance zero Lemmas~\ref{orient} and \ref{six} give $abcabc$ on an alternating word. This is a neutral pairing with a crossing of distance zero. The last assertion follows from Theorem~\ref{neutral}.
+\end{proof}
+
+The problem is thus to put back the pairs with equal signs. We draw the given pairing by straight chords in a disc, placing the positions in the prescribed cyclic order. The points can be chosen in general position so that no $3$ chords have a common interior point. Fix a height $h$. A chord of height $t$ is forbidden to cross a chord of height $h$ precisely when $|t-h|\in D$.
+
+\begin{defn}\label{regions}
+Cut the disc by all the chords with $|t-h|\in D$. We call the components of the complement the regions at height $h$. A visit at height $h$ is assigned to the region incident to it on the boundary.
+\end{defn}
+
+We can work in each region separately. The blue chords are forbidden to cross height $h$, and the $2$ magenta chords at this height are to be changed.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.07,thick]
+\foreach \offset in {0,6}{
+\begin{scope}[xshift=\offset cm]
+\draw[black!55] (0,0) circle(1.62);
+\foreach \a/\b in {135/226,155/250,27/335}\draw[blue] (\a:1.62)--(\b:1.62);
+\foreach \a/\s in {65/+,108/-,255/+,300/-}{
+\fill[magenta] (\a:1.62) circle(1.8pt);\node at (\a:1.87) {$\s$};}
+\end{scope}}
+\draw[magenta] (65:1.62)--(255:1.62) (108:1.62)--(300:1.62);
+\draw[->] (2.12,0)--(3.88,0);
+\begin{scope}[xshift=6cm]
+\foreach \a/\b in {108/101,65/96,300/91,255/86}{
+\draw[magenta] (\a:1.62)--(\b:1.62);\fill[magenta] (\b:1.62) circle(1.8pt);}
+\draw[magenta] (101:1.62) .. controls (-.35,2.18) and (.03,2.12) .. (91:1.62);
+\draw[magenta] (96:1.62) .. controls (-.08,2.12) and (.26,2.18) .. (86:1.62);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+To make this change we need a $++$ pair and a $--$ pair in the same region.
+
+\begin{lem}\label{balance}
+In each region at height $h$ there are equally many positive and negative visits to $h$. Every pair of height $h$ lies in one region. Consequently the numbers of $++$ and $--$ pairs in that region agree.
+\end{lem}
+\begin{proof}
+Call a cutting chord high if its height is above $h$, and low otherwise. A high and a low cutting chord cannot cross. Indeed their height difference in absolute value is the sum of $2$ members of $D$, hence belongs to $D$. Thus along a connected piece of the cutting chords we encounter only one of the $2$ kinds.
+
+A region is convex, being obtained by intersecting the disc with half-planes. Thus $2$ points of the circle away from the ends of the cutting chords are in the same region precisely when no cutting chord separates them. If its boundary meets the circle, follow its boundary in positive order. Between consecutive circular pieces we follow a chain of cutting chords. The ends of this chain are positions both high or both low. The circular arc skipped between them has signed number of traversals of height $h$ equal to zero. Indeed on a walk this signed number is the change of the function
+\[
+ b\ \to\ 1_{\{b>h\}}
+\]
+of the current endpoint. Each high step is entirely above the cut between $h$ and $h+1$, and each low step entirely below. This proves the assertion for the skipped arc including or omitting its ends. There is no ambiguity for a region with a single circular piece, since the whole walk has sum zero.
+
+The circular pieces of a convex region occur in the same cyclic order as on the circle. Subtracting the skipped arcs from the whole walk gives the first assertion. Regions missing the circle have no visits. A chord at height $h$ cannot cross any cutting chord, so both of its ends belong to the same region. Opposite-sign pairs contribute equally to the $2$ counts, giving the last assertion.
+\end{proof}
+
+This is where the semigroup condition has a geometric use. Without it a chain from above the cut could end below the cut, and a single region could have an excess of positive visits.
+
+\begin{thm}\label{infinite}
+In row $5$ the category is generated by its neutral part and the alternating crossing on $4$ legs. In particular $\mathcal C=R_{Z(\mathcal C)}$.
+\end{thm}
+\begin{proof}
+Let $p$ pass the prescribed tests. We argue by induction on the number of equal-sign pairs. With none, Lemma~\ref{distance} applies. Otherwise choose a $++$ pair at height $h$ and a $--$ pair in the same region, using Lemma~\ref{balance}.
+
+Immediately before a positive endpoint of the first pair insert the $4$ steps $+-+-$. They all have height $h$ and the insertion changes no old height. Break the $2$ chosen pairs. Join their $2$ old positive ends to the new negative positions, and their $2$ negative ends to the new positive positions. We have replaced $2$ equal-sign pairs by $4$ neutral ones.
+
+All these connections are possible in the given region. In fact the new positions can be put on the small boundary arc next to the selected endpoint, and the straight joins remain in the region by convexity. They do not cross a forbidden chord. Crossings at height $h$ itself are allowed, since $0\in X_D$. Thus the new diagram still passes the tests, regardless of crossings created amongst the $4$ new chords. By induction it belongs to $\mathcal C$. Contract the inserted positions with the adjoint of the alternating crossing, available by Lemma~\ref{orient}. This joins the old positive ends to each other and the old negative ends to each other. We recover $p$.
+\end{proof}
+
+In the extreme case $D=\{1,2,\ldots\}$ the neutral part allows crossings only within a single height. In the other extreme $D=\emptyset$ the argument takes place in one disc. In between, the regions generally change with every choice of height. The induction only uses the regions for the current diagram and the current height.
+
+\section{Reconstruction and generators}
+
+Can each allowed distance actually occur in a crossing? Let us first look at the graphs on $\mathbb Z$ coming from a set $D$ of positive integers closed under addition.
+
+\begin{lem}\label{witness}
+For $d>0$ with $d\notin D$, there exists a neutral pairing on a walk of length $4(d+1)$ crossing at distance $d$, having equal heights on pairs and all its crossing distances in $X_D-\{0\}$.
+\end{lem}
+\begin{proof}
+Make $2$ trips from $0$ to $d+1$ and back. At each height $j=0,\ldots,d$ there are $4$ visits, ordered $+,-,+,-$. Pair them by one of the following prescriptions.
+\[
+ \begin{array}{|c|c|c|}
+\hline
+ &\text{pairs of visits}&\text{heights}\\
+\hline
+ A&(12)(34)&j\in\{0\}\cup D\\
+\hline
+ B&(14)(23)&j\notin\{0\}\cup D\\
+\hline
+\end{array}
+\]
+For $i<j$ the relative order of the visits to these heights is
+\[
+ i\,j\,j\,i\,i\,j\,j\,i.
+\]
+There is a crossing precisely for type $A$ below and type $B$ above. In this case $j-i$ cannot belong to $D$, since otherwise $j\in D$. In particular $0$ and $d$ give a crossing. There is no crossing at a single height.
+\end{proof}
+
+For $d=3$ and $D=2\mathbb N$, with $\mathbb N=\{1,2,\ldots\}$, we draw the pairs of type $A$ above the row and those of type $B$ below. Crossings are read in cyclic order.
+\begin{center}
+\begin{tikzpicture}[x=.69cm,y=.48cm,thick]
+\foreach \x/\h in {0/0,1/1,2/2,3/3,4/3,5/2,6/1,7/0,8/0,9/1,10/2,11/3,12/3,13/2,14/1,15/0}{
+\node at (\x,0) {\small $\h$};}
+\foreach \a/\b/\c in {0/7/2.5,2/5/1.1,8/15/2.5,10/13/1.1}{
+\draw[magenta] (\a,.49) .. controls (\a,\c) and (\b,\c) .. (\b,.49);}
+\foreach \a/\b/\c in {1/14/-3.4,6/9/-1.1,3/12/-2.5,4/11/-1.8}{
+\draw[blue] (\a,-.49) .. controls (\a,\c) and (\b,\c) .. (\b,-.49);}
+\end{tikzpicture}
+\end{center}
+
+We now recover all the parameters, including the distinction between the $2$ shifts.
+
+\begin{prop}\label{recover}
+For all the parameters of Definition~\ref{list} we have $Z(R_Q)=Q$.
+\end{prop}
+\begin{proof}
+The cases with singletons were checked in Proposition~\ref{padded}. In rows $5$--$7$ use Lemma~\ref{witness} for the positive distances, and reverse the arcs for the negative ones. When $0$ is allowed, $abcabc$ on the alternating word gives it. In row $5$ the alternating $4$-leg crossing realizes $L=\{0\}$ and both signs of the pair sum $2$ in absolute value. A duality pair always gives $0\in K$.
+
+Consider the periodic rows. If $k<\infty$ take $k$ positive steps, pairing the first $m$ with the next $m$ in order and repeating in packets of $2m$. This realizes $k$, and the crossings are between different residues. For rows $1$--$3$ the projection of Lemma~\ref{short} belongs to the candidate by inspection. Its outer pair gives distance $m$ in $L$, and its vertical strings give $1,\ldots,m-1$ in $X$. In row $1$ add the alternating $4$-leg crossing for $0\in L$, and in row $2$ use $abcabc$ on the alternating word for $0\in X$.
+
+For $K$, let $l=m$ in rows $1,4$ and $l=2m$ in rows $2,3$. In rows $1,2,4$ take a positive leg, $l$ more positive steps and a negative leg. Pair the outside legs and double the interval with the $l$ middle legs through. This is allowed and gives $l\in K$. For row $3$ the same conclusion follows from the parameter theorem, since the nonempty $L$ contains $m$ and is contained in $m+2m\mathbb Z$. Indeed the table forces the twisted rule with least positive value $m$ in $L$. In row $1$ the same table, with $0,m\in L$, forces the ordinary rule with period $m$. In row $4$ the least positive value in $K$ determines the period. In every case the realized positive generators, together with the restrictions defining $R_Q$, force the full distance sets. The crossing sets now follow by periodicity and the witnesses just given, or directly from the first $4$ rows of the table.
+\end{proof}
+
+We can now put together the results for the $2$ cases.
+
+\begin{thm}\label{classification}
+The easy quantum groups $B_N\subset G\subset U_N^+$ are classified by the parameters of Definition~\ref{list}. The maps $\mathcal C\to Z(\mathcal C)$ and $Q\to R_Q$ are inverse to each other. Inclusion of quantum groups corresponds to reverse inclusion of the $6$ sets.
+\end{thm}
+\begin{proof}
+Proposition~\ref{prior} gives the $2$ maps. Theorem~\ref{single} gives reconstruction in rows $8$--$12$, Theorem~\ref{neutral} in rows $4,6,7$, Theorem~\ref{periodic} in rows $1$--$3$ and Theorem~\ref{infinite} in row $5$. Proposition~\ref{recover} gives the other composition. Both maps preserve inclusions of partitions, and imposing more partition relations gives a smaller quantum group.
+\end{proof}
+
+This proves the continuous case of the classification announced by Mang and Weber \cite{mwn1,mwn2}. It also gives defining lists with no further generation arguments. Indeed, start with any collection of partitions of $R_Q$ realizing enough values to force the data $Q$ by Proposition~\ref{prior}. The category generated inside $R_Q$ has the required data, hence coincides with $R_Q$. In the following application, finite generation refers to a common list of partitions in all dimensions.
+
+\begin{thm}\label{finite}
+Every periodic entry is finitely generated. For $m=0$ finite generation holds precisely when $X$ is finite. Thus in rows $5$--$7$ it is equivalent to finiteness of $\mathbb N-D$.
+\end{thm}
+\begin{proof}
+For $m>0$ use Proposition~\ref{padded} or the finite collection in the proof of Proposition~\ref{recover}. In the pair case this includes the positive row of length $k$ when $k<\infty$. When $m=0$ and $X$ is finite use the same proofs, taking one witness for each positive crossing distance. For rows $6,7$ this also follows from the explicit generators of Mang and Weber \cite{mw2}, Main Theorem 1(d). For row $5$ add the alternating $4$-leg crossing to the generators of row $6$, by Theorem~\ref{infinite}.
+
+Conversely, fix a finite list in a row with $m=0$, and choose $l$ larger than every absolute crossing distance appearing in the list. Replace $X$ by $X\cap[-l,l]$. In rows $5$--$7$ this amounts to enlarging $D$ by all integers greater than $l$, which preserves additivity. In the other rows the symmetric set is arbitrary. The list therefore lies in a smaller candidate whenever $X$ is infinite, by Proposition~\ref{recover}.
+\end{proof}
+
+We can now prove Theorems C--E from the introduction. We include the unitary case in the table for comparison.
+
+\begin{thm}\label{lie}
+The easy quantum groups $B_N\subset G\subset U_N^+$ are given by $u=x_0z$ as in Definition~\ref{model}, with the following groups at the vertices.
+\[
+\begin{array}{|c|c|c|c|c|}
+\hline
+ G_{class}&m&\text{ordinary shift}&\text{twisted shift}&\text{rows}\\
+\hline
+ U_N&\geq1&U_N&&4\\
+\cline{2-5}
+ &0&U_N,\ U_N^+&&6,7\\
+\hline
+ \mathbb Z_k O_N&\geq1&O_N&U_N,\ U_N^+&1,2,3\\
+\cline{2-5}
+ &0&O_N&&5\\
+\hline
+ \mathbb Z_k C_N&\geq1&C_N,\ C_N^+&&10\\
+\cline{2-5}
+ &0&C_N,\ C_N^+&&12\\
+\hline
+ \mathbb Z_k B_N&\geq1&B_N,\ B_N^+&C_N,\ C_N^+&8,9\\
+\cline{2-5}
+ &0&B_N,\ B_N^+&&11\\
+\hline
+\end{array}
+\]
+We have $k=\infty$ for $U_N$ and whenever $m=0$. For $\mathbb Z_k O_N$ we take $k$ even or infinite. For $m>0$ we require $m\mid k$, strengthened to $2m\mid k$ for the twisted shift and for the scalar extensions of $O_N$. For $U_N$ and the scalar extensions of $O_N$ the finite graphs are complete, and on $\mathbb Z$ the forbidden positive distances are closed under addition. In the bistochastic cases any translation invariant graph is allowed.
+\end{thm}
+\begin{proof}
+Theorem~\ref{branch} identifies the cases $\mathcal O,\mathcal B$ of the classification. Theorem~\ref{classification} determines the category, and Theorem~\ref{realization} computes the fixed spaces of the model. Woronowicz's Tannakian duality \cite{wor2} gives the result.
+\end{proof}
+
+At $k=2$ the orthogonal rows give $m=1$ and the $3$ groups $O_N,O_N^*,O_N^+$ from the orthogonal classification in \cite{bcs} and in the work of Raum and Weber \cite{rw}. In row $2$ every pair joins positions of opposite parity, giving the half-liberated group. At $k=4$ we have also $m=2$, and the restriction on the crossings in row $3$ is now a restriction on each of $2$ residues separately. At $k=\infty$ all periods are available.
+
+In the bistochastic case $u=\bar u$ requires $z=z^*$, since $z$ is the common row sum. Thus
+\[
+ u=\bar u\quad\Longleftrightarrow\quad z^2=1,\quad x_1=\bar x_0,
+\]
+because $u=x_0z$ and $\bar u=z^*\bar x_0$. The second condition forces $m=1$. Indeed matrices at distinct vertices can be evaluated independently at classical points. We recover the $6$ bistochastic quantum groups of Weber \cite{weber}. Row $8$ gives $B_N,B_N^+$ for $k=1$ and $B_N',B_N^{\prime+}$ for $k=2$. The twist in row $9$ at $k=2$ gives $B_N^{\#*},B_N^{\#+}$. For $B_N^{\#*}$ the commutation of the entries of $x_0=uz$ reads $u_{ij}zu_{kl}=u_{kl}zu_{ij}$.
+
+\begin{samepage}For clarity, at $k=4$ the whole orthogonal list can be written down using $1$ or $2$ matrices. In the following display let $a,b$ be the fundamental matrices of separate copies of the indicated group, with commuting coefficient algebras when both occur. We have $u=az$, $z^4=1$ and $zxz^*=\alpha(x)$, with the $6$ choices
+\[
+\begin{array}{|c|c|c|}
+\hline
+ &m=1&m=2\\
+\hline
+ O_N &a\to a&a\to b\to a\\
+\hline
+ U_N &a\to\bar a&a\to b\to\bar a\\
+\hline
+ U_N^+&a\to\bar a&a\to b\to\bar a\\
+\hline
+\end{array}
+\]
+where each arrow indicates one application of $\alpha$.\end{samepage} On the first column the alternating $4$-leg and $6$-leg tests distinguish the $3$ rows. The same tests distinguish the rows of the second column. To distinguish the columns one can use the projection on $2$ consecutive positive steps. It belongs to the first column by Lemma~\ref{short}, and its paired positions have different residues in the second column. We next show that these distinctions persist even when the dimension is small.
+
+\section{Fixed dimensions and diagonal tori}
+
+To recognize the individual partitions at $N\geq3$ we use Lemma~\ref{smallclass} and a diagonal torus. We start by explaining the choice of basis.
+
+In case $\mathcal O$ use the original basis. In case $\mathcal B$ choose a real orthonormal basis starting with $\eta$, denoting this first vector by $e_0$. An opposite-sign pair or an equal-sign pair has the same vector $\sum e_i\otimes e_i$ after the simultaneous real change of basis. A singleton becomes $\sqrt N e_0$. In particular we can put the label $0$ on as many pairs as we like. In case $\mathcal O$ we also reserve a coordinate, called $0$ for this calculation, on which the vertex matrices will be trivial.
+
+\begin{defn}\label{testgroup}
+Take a copy at each vertex of the group generated by $g_1,g_2$, with the relations
+\[
+ g_i^2=1\ \text{in rule }O,\qquad
+ g_1g_2=g_2g_1\ \text{if }0\in X,
+\]
+and no other relations. Form the graph product of these groups, imposing commutation between all generators at adjacent vertices. Write $g_{ri}$ for the generators, and let the generator $z$ of $\widehat{\mathbb Z}_k$ shift the indices, using $g_{r+m,i}=g_{ri}^{-1}$ in the twisted rule and ordinary periodicity in the other rules for $m>0$.
+\end{defn}
+
+This is an ordinary semidirect product of discrete groups. In the twisted case the shift sends the individual generators to their inverses on passing the cut. This defines an automorphism also for free generators. We do not invert the order of a product. In the full group algebra we can take
+\[
+ x_r=diag(1,g_{r1},g_{r2},1,\ldots,1).
+\]
+In case $\mathcal B$ this is written in the new basis. These matrices satisfy all the vertex and edge relations, so give a test representation of the algebra in Theorem~\ref{realization}. Distinct vertices can be distinguished by killing the generators at every vertex but one in the base group. For nonadjacent vertices the subgroup from the $2$ vertices is a free product, by the same retraction argument. These tests are made in the base group, which embeds in the semidirect product.
+
+\begin{lem}\label{test}
+For $N\geq3$ and a partition into pairs in $\mathcal O$, or into singletons and pairs in $\mathcal B$, its vector is fixed in the test representation precisely when the partition is in $R_Q$.
+\end{lem}
+\begin{proof}
+In these coordinates the matrix is diagonal. After taking out the scalar factors $\sqrt N$ on singletons, the vector is a sum of distinct basis vectors with all coefficients $1$. Thus each labeling must give the identity word. Labeling all pairs by $0$ gives the scalar test $z^{\sigma(w)}=1$.
+
+Now label just one pair by $1$. After moving the shifts to the right the test is
+\[
+ g_{h_i,1}^{e_i}g_{h_j,1}^{e_j}=1.
+\]
+The $2$ vertices must coincide, by retraction. In rule $O$ there is no further condition. For $U,T$ the chosen generator has infinite order, so its exponents after applying the twist when appropriate must be opposite. These are precisely the pair tests.
+
+Finally give $2$ crossing pairs the labels $1,2$, using $0$ for the others. Since the pair tests hold, we get the commutator of the $2$ indicated generators or their inverses. At distinct vertices it is trivial precisely for an edge. At the same vertex it is trivial precisely for a classical factor, by the free product of the $2$ cyclic groups otherwise. This gives exactly $X$. The converse follows from Theorem~\ref{realization}.
+\end{proof}
+
+We can now prove Theorem F from the introduction.
+
+\begin{thm}\label{fixed}
+For $N\geq3$ we have
+\[
+ \xi_p\in Fix(u^{\otimes w})\quad\Longleftrightarrow\quad p\in R_Q(w)
+\]
+for every individual partition $p$ on $w$. In particular the list is without repetitions and inclusion of the quantum groups is equivalent to reverse inclusion of the $6$ sets.
+\end{thm}
+\begin{proof}
+The real subgroups in Lemma~\ref{smallclass} are available, and we conclude by Lemma~\ref{test}. For inclusion, each fixed partition vector of the larger group is fixed by the smaller one. Apply the criterion and Theorem~\ref{classification}. The converse holds by the defining relations.
+\end{proof}
+
+For $N=2$ we have $B_2=B_2^+$, since $\eta^\perp$ has dimension $1$. Thus the bound $N\geq3$ is necessary.
+
+Let us discuss the role of the basis in the preceding results. For an orthogonal change of basis $F$ denote by $T_F$ the diagonal torus obtained by setting the off-diagonal entries of $F^tuF$ equal to zero. This is a group dual, since the surviving diagonal entries are group-like unitaries. We keep their ordering. For instance, for $B_N$ the standard diagonal torus is trivial, whereas starting the basis with $\eta$ gives all the diagonal signs of $O_{N-1}$.
+
+As before, we use $F=1$ in $\mathcal O$ and a real orthonormal basis starting with $\eta$ in $\mathcal B$.
+
+\begin{defn}\label{torusgroup}
+Let $\Lambda_l$ be the group of Definition~\ref{testgroup} with $l$ generators at each vertex in place of $2$, with the same shift adjoined. At a classical vertex the $l$ generators commute, and at a free vertex there are only the individual order relations. Write
+\[
+ y_i=g_{0i}z\qquad (1\leq i\leq l)
+\]
+for the shifted generators in $\Lambda_l$.
+\end{defn}
+
+It matters whether $z$ is retained. For example, with $m=1$, rule $O$ and $k=\infty$ in row $1$, the subgroup generated by the $y_i$ in $\mathbb Z_2^N\times\mathbb Z$ has index $2$. The total parity of the signs in additive notation must equal the parity of the last coordinate.
+
+\begin{prop}\label{torus}
+We have $T_F=\widehat\Gamma$ with the following groups and diagonal entries.
+\[
+\begin{array}{|c|c|l|}
+\hline
+ & \Gamma &\text{entries}\\
+\hline
+ \mathcal O&\langle y_1,\ldots,y_N\rangle\subset\Lambda_N& y_1,\ldots,y_N\\
+\hline
+ \mathcal B&\Lambda_{N-1}&z,y_1,\ldots,y_{N-1}\\
+\hline
+\end{array}
+\]
+Here $y_i=g_{0i}z$ in the respective groups $\Lambda_N,\Lambda_{N-1}$.
+\end{prop}
+\begin{proof}
+In both cases Definition~\ref{testgroup} gives a model with the indicated diagonal entries, using all the available coordinates. In $\mathcal B$ we recover $z$, so each $x_r$ is diagonal in the chosen basis. Its first entry is $1$, and the others are arbitrary unitaries for $U,T$ and reflections for $O$, with commutations in the classical case. This gives $\Lambda_{N-1}$.
+
+In $\mathcal O$ we have to check that no relation in the subgroup of $\Lambda_N$ has been lost on passing to the matrix algebra generated by $x_0z$. Suppose a signed word $w$ in the $y_i$ is trivial. Moving $z$ to the right gives $k\mid\sigma(w)$ and a trivial word in the base graph product. Regard each of the individual cyclic groups at a vertex as a separate vertex, joining distinct generators at the same vertex in the classical case only. Use all edges between the generators over adjacent original vertices.
+
+A trivial word in this graph product has a pairing by inverse letters, with crossings only along edges of the expanded graph. Indeed apply Lemma~\ref{graph} to the one-dimensional representations of the duals of these cyclic groups. The tensor product is trivial, hence there is a partition into blocks at individual generators with trivial product on each block and with the specified crossing rule. Each block pairs off without crossings, by erasing adjacent inverses in its own order. For an involution only even length is required.
+
+After undoing the possible sign changes from the twist, this is a pairing in $R_Q$ with the original coordinate labels constant on pairs. In a diagonal matrix the corresponding fixed vector equation gives the initial word relation, by reading the coefficient at precisely these labels. This proves that all the relations of the subgroup already hold on the universal diagonal torus, as required.
+\end{proof}
+
+The easy envelope of subgroups of $U_N^+$ is the smallest easy quantum group containing them. We impose their common partition relations in the original basis, even for a torus diagonal in another basis, as in \cite{full,pure,iso}.
+
+We can now prove Theorem G from the introduction.
+
+\begin{thm}\label{envelope}
+For $N\geq3$, $G_Q$ is the easy envelope of
+\[
+ (O_N,T_1),\qquad (B_N,T_F)
+\]
+in cases $\mathcal O,\mathcal B$, respectively. In fact it suffices to retain the group dual given by the $2$ generators per vertex of the separation tests.
+\end{thm}
+\begin{proof}
+The real groups are contained in $G_Q$. In the description of Proposition~\ref{torus} send all unused generators at each vertex to $1$, equivariantly with respect to the shift. In $\mathcal O$ this leaves at least one entry equal to $z$, so the resulting group is the whole $\Lambda_2$ also in this case. The indicated smaller group dual is therefore available.
+
+By Lemmas~\ref{smallclass} and \ref{test}, every partition relation holding on both subgroups holds on $G_Q$. The converse follows from the inclusions.
+\end{proof}
+
+For the bistochastic groups the choice of basis matters. In the original basis all diagonal entries would equal the row sum, giving just $\mathbb Z_k$, whatever the graph.
+
+We can now prove Theorem H from the introduction. For $l\geq1$ let
+\[
+ \tau(l)=\sum_{m\mid l}1,\qquad f(l)=\sum_{m\mid l} 2^{1+\lfloor m/2\rfloor}
+\]
+with $m$ ranging over the positive divisors of $l$. Put $f(k/2)=0$ for odd $k$.
+
+\begin{thm}\label{count}
+For $N\geq3$ and $k<\infty$ the numbers of easy liberations are
+\[
+ \begin{array}{|c|c|c|c|}
+\hline
+ & \mathbb Z_k O_N&\mathbb Z_k C_N& \mathbb Z_k B_N\\
+\hline
+ \text{number}&3\tau(k/2)&f(k)&f(k)+f(k/2)\\
+\hline
+\end{array}
+\]
+with even $k$ for the orthogonal entry. For $U_N,\mathbb T O_N$ the lists are countably infinite, and for $\mathbb T C_N,\mathbb T B_N$ they have the cardinality of the continuum.
+\end{thm}
+\begin{proof}
+Let $k<\infty$. For $\mathbb Z_k O_N$ each positive divisor $m$ of $k/2$ gives the $3$ possibilities in rows $1$--$3$. For the bistochastic groups the ordinary shifts correspond to $m\mid k$. A symmetric subset of $\mathbb Z_m$ is specified by the independent choices at $0,1,\ldots,\lfloor m/2\rfloor$. This counts both the graph and the choice of a classical or free vertex. For $\mathbb Z_k B_N$ add the twisted shifts, which have $2m\mid k$. Theorem~\ref{fixed} guarantees that all entries counted are distinct.
+
+For $U_N,\mathbb T O_N$ all positive periods occur. There are only countably many additional choices, since an additive subsemigroup of $\mathbb N$, when not empty, is determined by its least element and the first occupied position in each occupied residue class modulo that element. For the bistochastic groups at $k=\infty$ the arbitrary symmetric subsets of $\mathbb Z$ at $m=0$ give the assertion.
+\end{proof}
+
+For the first few even orders the formulas give
+\[
+ \begin{array}{|c|r|r|r|r|r|r|}
+\hline
+ k&2&4&6&8&10&12\\
+\hline
+ \mathbb Z_k O_N&3&6&6&9&6&12\\
+\hline
+ \mathbb Z_k C_N&6&14&26&46&78&162\\
+\hline
+ \mathbb Z_k B_N&8&20&32&60&88&188\\
+\hline
+\end{array}
+\]
+in every dimension $N\geq3$. In particular the $6$ liberations of $\mathbb Z_4 O_N$ consist of the $3$ scalar extensions from the orthogonal problem and the $3$ models of period $2$.
+
+We finish with an example concerning the size of the list. In row $12$ fix $k=\infty$, $m=0$ and choose $X$ to contain $0$. For any subset $J\subset\mathbb N$ put $X=\{0\}\cup J\cup(-J)$. The vertex group in the $2$-generator test is $\mathbb Z^2$. The individual decisions about commutation of $g_{01}$ with $z^d g_{02}z^{-d}$, for $d>0$, recover $J$ exactly. We obtain continuum many easy liberations of $\mathbb T C_N$ in every dimension $N\geq3$, all with the same diagonal torus in the original basis. The same argument with reflections gives the assertion for $\mathbb T B_N$.
+
+The easy envelope in Theorem~\ref{envelope} only tests partition vectors. The stronger question of topological generation by the indicated subgroups asks about arbitrary linear combinations of such vectors. It would be interesting to know for which graphs the same pairs of subgroups suffice for this purpose.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+
+\bibitem{full} Astra 6.3 and Teo 2.1, Easy liberations of the full reflection group, zenodo:25172243 (2026).
+
+\bibitem{pure} Astra and Banica, Purely complex easy quantum groups, zenodo:25137519 (2026).
+
+\bibitem{iso} Astra and Teo, Quantum isometries of noncommutative tori and complex spheres, zenodo:25141189 (2026).
+
+\bibitem{free} T. Banica, A note on free quantum groups, \emph{Ann. Math. Blaise Pascal} \textbf{15} (2008), 135--146.
+
+\bibitem{easy} T. Banica, Easy quantum groups, arXiv:2312.12368 (2025).
+
+\bibitem{bb} T. Banica and J. Bichon, Matrix models for noncommutative algebraic manifolds, \emph{J. Lond. Math. Soc.} \textbf{95} (2017), 519--540.
+
+\bibitem{bcs} T. Banica, S. Curran and R. Speicher, Classification results for easy quantum groups, \emph{Pacific J. Math.} \textbf{247} (2010), 1--26.
+
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461--1501.
+
+\bibitem{bdv} J. Bichon and M. Dubois-Violette, Half-commutative orthogonal Hopf algebras, \emph{Pacific J. Math.} \textbf{263} (2013), 13--28.
+
+\bibitem{cf} M. Caspers and P. Fima, Graph products of operator algebras, \emph{J. Noncommut. Geom.} \textbf{11} (2017), 367--411.
+
+\bibitem{gromada} D. Gromada, Gluing compact matrix quantum groups, \emph{Algebr. Represent. Theory} \textbf{25} (2022), 53--88.
+
+\bibitem{kkss} M. Kalantar, P. Kasprzak, A. Skalski and P.M. So\l tan, Induction for locally compact quantum groups revisited, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{150} (2020), 1071--1093.
+
+\bibitem{maassen} L. Maa\ss en,
+Representation categories of compact matrix quantum groups,
+Ph.D. thesis, RWTH Aachen (2021).
+
+\bibitem{mang} A. Mang,
+Classification and homological invariants of compact quantum groups of combinatorial type,
+Ph.D. thesis, Universit\"at des Saarlandes (2022).
+
+\bibitem{mw1} A. Mang and M. Weber,
+Categories of two-colored pair partitions, part I. Categories indexed by cyclic groups,
+\emph{Ramanujan J.} \textbf{53} (2020), 181--208.
+
+\bibitem{mw2} A. Mang and M. Weber,
+Categories of two-colored pair partitions, part II. Categories indexed by semigroups,
+\emph{J. Combin. Theory Ser. A} \textbf{180} (2021), 105409.
+
+\bibitem{mwn1} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part I: new categories, \emph{J. Algebraic Combin.} \textbf{54} (2021), 475--513.
+
+\bibitem{mwn2} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part II: all possible parameter values, \emph{Appl. Categ. Structures} \textbf{29} (2021), 951--982.
+
+\bibitem{rw} S. Raum and M. Weber,
+The full classification of orthogonal easy quantum groups,
+\emph{Comm. Math. Phys.} \textbf{341} (2016), 751--779.
+
+\bibitem{sw} R. Speicher and M. Weber, Quantum groups with partial commutation relations, \emph{Indiana Univ. Math. J.} \textbf{68} (2019), 1849--1883.
+
+\bibitem{twq} P. Tarrago and M. Weber, Unitary easy quantum groups: the free case and the group case, \emph{Int. Math. Res. Not.} \textbf{2017} (2017), 5710--5750.
+
+\bibitem{tw} P. Tarrago and M. Weber,
+The classification of tensor categories of two-colored noncrossing partitions,
+\emph{J. Combin. Theory Ser. A} \textbf{154} (2018), 464--506.
+
+\bibitem{wang} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671--692.
+
+\bibitem{weber} M. Weber, On the classification of easy quantum groups, \emph{Adv. Math.} \textbf{245} (2013), 500--533.
+
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+
+\bibitem{wor2} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+
+\end{thebibliography}
+\end{document}
